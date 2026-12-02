@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#11131c">
+
   <title>2048 · 小游戏大合集</title>
   <style>
     :root {
@@ -121,33 +121,15 @@
     footer { border-top: 1px solid var(--line); }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding: 23px 0 32px; color: var(--muted); font-size: 12px; }
 
-    @media (max-width: 760px) {
-      .app { width: min(100% - 28px, 520px); }
-      .topbar { min-height: 64px; }
-      .status { display: none; }
-      main { padding-top: 45px; }
-      .intro { display: block; }
-      .intro-copy { max-width: 450px; margin-top: 15px; }
-      h1 { font-size: 34px; }
-      .game-layout { grid-template-columns: 1fr; }
-      .board-panel { padding: 12px; }
-      .info-card { padding: 16px; }
-    }
-
-    @media (max-width: 430px) {
-      .app { width: min(100% - 20px, 380px); }
-      .brand { font-size: 13px; }
-      h1 { font-size: 30px; }
-      .board { gap: 6px; padding: 6px; }
-      .tile { font-size: clamp(16px, 9vw, 32px); }
-      .tile-128, .tile-256, .tile-512 { font-size: clamp(13px, 7vw, 26px); }
-      .tile-1024, .tile-2048, .tile-high { font-size: clamp(11px, 6vw, 22px); }
-    }
+    .merge-example, .mobile-hint { display: none; }
 
     @media (prefers-reduced-motion: reduce) {
       .tile { animation-duration: 1ms !important; animation-delay: 0ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="mobile.css" media="(max-width: 790px), (max-width: 1100px) and (pointer: coarse)">
+  <meta name="theme-color" content="#eef1ff" media="(max-width: 790px), (max-width: 1100px) and (pointer: coarse)">
+  <meta name="theme-color" content="#11131c">
 </head>
 <body>
   <div class="app">
@@ -173,12 +155,13 @@
 
       <section class="game-layout" aria-label="2048 游戏区域">
         <section class="board-panel">
-          <div class="board-head"><span class="board-label">NUMBER GRID</span><span class="board-state" id="boardState">准备开始</span></div>
-          <div class="board" id="board" aria-label="2048 棋盘" role="application">
+          <div class="board-head"><span class="board-label">4 × 4</span><span class="board-state" id="boardState">准备开始</span></div>
+          <div class="board" id="board" data-phase="ready" aria-label="2048 棋盘" role="application">
             <div class="board-overlay" id="boardOverlay">
               <div class="overlay-card">
-                <h2 id="overlayTitle">2048</h2>
-                <p id="overlayCopy">把相同数字合成更大的数字，看看能走到哪里。</p>
+                <div class="merge-example" aria-hidden="true"><b>2</b><i>+</i><b>2</b><i>=</i><b>4</b></div>
+                <h2 id="overlayTitle">合成 2048</h2>
+                <p id="overlayCopy">滑动拼块，相同数字相遇时翻倍。</p>
                 <button class="primary-button" id="primaryButton" type="button">开始游戏</button>
               </div>
             </div>
@@ -187,15 +170,16 @@
 
         <aside class="side-stack">
           <section class="score-card" aria-label="得分记录">
-            <div class="score-item"><span class="metric-label">SCORE / 得分</span><strong class="metric-value" id="scoreValue">0</strong></div>
-            <div class="score-item"><span class="metric-label">BEST / 最佳</span><strong class="metric-value" id="bestValue">0</strong></div>
+            <div class="score-item"><span class="metric-label">得分</span><strong class="metric-value" id="scoreValue">0</strong></div>
+            <div class="score-item"><span class="metric-label">最佳</span><strong class="metric-value" id="bestValue">0</strong></div>
           </section>
           <section class="info-card">
             <h2>移动棋盘</h2>
+            <span class="mobile-hint">滑动棋盘或轻点方向键</span>
             <p>电脑使用方向键或 WASD，手机可以滑动棋盘，也可以使用下方按钮。</p>
             <div class="control-grid" aria-label="方向控制">
-              <button class="direction-button" type="button" data-direction="up" aria-label="向上">↑</button>
               <button class="direction-button" type="button" data-direction="left" aria-label="向左">←</button>
+              <button class="direction-button" type="button" data-direction="up" aria-label="向上">↑</button>
               <button class="direction-button" type="button" data-direction="down" aria-label="向下">↓</button>
               <button class="direction-button" type="button" data-direction="right" aria-label="向右">→</button>
             </div>
@@ -276,6 +260,7 @@
         score = 0;
         won = false;
         playing = true;
+        boardElement.dataset.phase = "playing";
         ui.overlay.hidden = true;
         const spawned = [spawnTile(), spawnTile()].filter(Boolean);
         render([], spawned);
@@ -379,6 +364,7 @@
         ui.title.textContent = "没有空位了";
         ui.copy.textContent = `本局得分 ${score.toLocaleString("zh-CN")}，再试一次看看能否走得更远。`;
         ui.primary.textContent = "再来一局";
+        boardElement.dataset.phase = "ended";
         ui.overlay.hidden = false;
         void syncScoreToLeaderboard(score);
         void window.gameProgress?.recordCompletion("2048");
@@ -446,20 +432,20 @@
       ui.primary.addEventListener("click", startGame);
       document.getElementById("resetButton").addEventListener("click", startGame);
       boardElement.addEventListener("pointerdown", event => {
-        if (event.pointerType !== "mouse") {
+        if (playing && event.isPrimary && event.pointerType !== "mouse") {
           swipeStart = { x: event.clientX, y: event.clientY };
           boardElement.setPointerCapture(event.pointerId);
         }
       });
       boardElement.addEventListener("pointerup", event => {
-        if (!swipeStart) return;
+        if (!event.isPrimary || !swipeStart) return;
         const dx = event.clientX - swipeStart.x;
         const dy = event.clientY - swipeStart.y;
         swipeStart = null;
         if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
         move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
       });
-      boardElement.addEventListener("pointercancel", () => { swipeStart = null; });
+      boardElement.addEventListener("pointercancel", event => { if (event.isPrimary) swipeStart = null; });
 
       board = emptyBoard();
       render();

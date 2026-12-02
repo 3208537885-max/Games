@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#071310" />
+
   <title>俄罗斯方块 · TETRA</title>
   <style>
     :root {
@@ -116,6 +116,8 @@
     }
 
     .brand {
+      color: inherit;
+      text-decoration: none;
       display: flex;
       align-items: center;
       gap: 13px;
@@ -706,69 +708,8 @@
       line-height: 1.65;
     }
 
-    .mobile-controls {
-      display: none;
-      width: min(460px, 100%);
-      margin: 14px auto 0;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: rgba(8, 27, 22, 0.74);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 44px rgba(0, 0, 0, 0.24);
-      backdrop-filter: blur(20px);
-    }
-
-    .mobile-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-    }
-
-    .touch-button {
-      min-width: 0;
-      height: 48px;
-      border: 1px solid rgba(140, 255, 224, 0.13);
-      border-radius: 13px;
-      color: #ddfff6;
-      background: linear-gradient(145deg, rgba(20, 54, 45, 0.9), rgba(7, 22, 18, 0.9));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 7px 16px rgba(0, 0, 0, 0.16);
-      font: inherit;
-      font-size: 16px;
-      font-weight: 800;
-      touch-action: manipulation;
-      cursor: pointer;
-    }
-
-    .touch-button.small-text { font-size: 9px; letter-spacing: 0.08em; }
-    .touch-button.accent { color: #062019; background: linear-gradient(145deg, var(--teal-soft), var(--teal)); }
-    .touch-button:active { transform: scale(0.94); filter: brightness(1.1); }
-
-    .mobile-unsupported {
-      display: none;
-      position: absolute;
-      inset: 0;
-      z-index: 7;
-      place-items: center;
-      padding: 24px;
-      background: rgba(3, 12, 10, 0.94);
-      text-align: center;
-    }
-
-    .mobile-unsupported-card { max-width: 236px; }
-    .mobile-unsupported-mark {
-      display: grid;
-      place-items: center;
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 14px;
-      border: 1px solid rgba(123, 255, 220, 0.28);
-      border-radius: 14px;
-      color: var(--teal);
-      background: rgba(70, 240, 197, 0.08);
-      font: 900 18px ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-    .mobile-unsupported h2 { margin: 0; font-size: 20px; }
-    .mobile-unsupported p { margin: 10px 0 0; color: #92b2a9; font-size: 12px; line-height: 1.65; }
+    .mobile-controls { display: none; }
+    .stack-art, .brand-copy .handheld-title { display: none; }
 
     .sr-only {
       position: absolute;
@@ -808,54 +749,13 @@
       .preview-wrap { min-height: 112px; }
     }
 
-    @media (max-width: 620px) {
-      body { background-attachment: fixed; }
-      .app { width: min(420px, calc(100% - 18px)); padding-top: 10px; padding-bottom: 18px; }
-      .topbar { min-height: 46px; margin-bottom: 10px; }
-      .brand { gap: 9px; }
-      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
-      .brand-copy strong { font-size: 15px; }
-      .brand-copy span { display: none; }
-      .status-pill { display: none; }
-      .game-layout {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .board-column { order: 1; width: min(100%, 230px, max(210px, calc(100svh - 310px))); margin: 0 auto; }
-      .left-stack { display: none; }
-      .right-stack { display: block; order: 2; width: min(100%, 360px); margin: 10px auto 0; }
-      .next-panel, .tip-panel { display: none; }
-      .stats-panel { display: grid; grid-template-columns: 1.05fr 1fr; }
-      .stats-panel .hero-score { padding: 12px 14px; border-right: 1px solid rgba(125, 255, 221, 0.08); border-bottom: 0; }
-      .stats-panel .score-value { margin-top: 5px; font-size: 24px; }
-      .stats-panel .best-row { margin-top: 5px; }
-      .stats-panel .score-sync { display: none; }
-      .stats-panel .stats-grid { grid-template-columns: 1fr 1fr; }
-      .stats-panel .stat { min-height: 59px; padding: 10px 12px; }
-      .stats-panel .stat strong { margin-top: 5px; font-size: 17px; }
-      .stats-panel .energy-wrap { grid-column: 1 / -1; padding: 8px 12px 10px; }
-      .board-shell { padding: 7px; border-radius: 18px; }
-      .canvas-frame { border-radius: 14px; }
-      .mobile-controls { width: min(100%, 360px); margin: 10px auto 0; padding: 9px; border-radius: 14px; }
-      .mobile-grid { gap: 6px; }
-      .touch-button { height: 42px; border-radius: 10px; }
-      .mobile-controls { display: none; }
-      .mobile-unsupported { display: grid; }
-    }
-
-    @media (max-width: 390px) {
-      .board-column { width: min(100%, 220px, max(200px, calc(100svh - 300px))); }
-      .stats-panel .hero-score { padding: 10px 12px; }
-      .mobile-grid { grid-template-columns: repeat(6, 1fr); }
-      .touch-button[data-action="drop"] { grid-column: span 6 !important; }
-      .touch-button { height: 40px; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
     }
   </style>
+  <link rel="stylesheet" href="mobile.css" media="(max-width: 790px), (max-width: 1100px) and (pointer: coarse)">
+  <meta name="theme-color" content="#191e32" media="(max-width: 790px), (max-width: 1100px) and (pointer: coarse)">
+  <meta name="theme-color" content="#071310">
 </head>
 <body>
   <div class="noise"></div>
@@ -864,13 +764,14 @@
 
   <main class="app" aria-label="俄罗斯方块游戏">
     <header class="topbar">
-      <div class="brand">
+      <a class="brand" href="../../" aria-label="返回游戏厅">
         <div class="brand-mark" aria-hidden="true"></div>
         <div class="brand-copy">
-          <strong>小游戏大合集</strong>
+          <strong class="desktop-title">小游戏大合集</strong>
+          <strong class="handheld-title">俄罗斯方块</strong>
           <span>俄罗斯方块 / SINGLE PLAYER</span>
         </div>
-      </div>
+      </a>
 
       <div class="top-actions">
         <div class="status-pill"><span class="status-dot"></span> Local Arcade</div>
@@ -888,7 +789,7 @@
       <aside class="side-stack left-stack">
         <section class="panel hold-panel">
           <div class="panel-head">
-            <span class="panel-title">Hold / 暂存</span>
+            <span class="panel-title">暂存</span>
             <span class="panel-index">01</span>
           </div>
           <div class="preview-wrap"><canvas id="holdCanvas" width="190" height="110" aria-label="暂存方块"></canvas></div>
@@ -921,21 +822,15 @@
 
           <div class="canvas-frame" id="canvasFrame">
             <canvas id="gameCanvas" width="300" height="600" aria-label="俄罗斯方块游戏区域"></canvas>
-            <div class="mobile-unsupported" aria-live="polite">
-              <div class="mobile-unsupported-card">
-                <div class="mobile-unsupported-mark" aria-hidden="true">PC</div>
-                <h2>手机端暂不支持</h2>
-                <p>俄罗斯方块需要更完整的操作与画面空间，请使用电脑端游玩。</p>
-              </div>
-            </div>
             <div class="game-overlay" id="gameOverlay">
               <div class="overlay-card">
+                <div class="stack-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                 <div class="overlay-icon" id="overlayIcon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v5h5v8h-5v5H8v-5H3V8h5V3Z"/><path d="M9 9h6v6H9z"/></svg>
                 </div>
                 <div class="overlay-eyebrow" id="overlayEyebrow">Welcome to the grid</div>
                 <h1 id="overlayTitle">俄罗斯方块</h1>
-                <p id="overlayText">堆叠、消除、进入心流。使用键盘或下方触控按钮开始你的霓虹挑战。</p>
+                <p id="overlayText">移动和旋转方块，填满一行即可消除。</p>
                 <button class="primary-button" id="primaryButton" type="button">开始游戏</button>
               </div>
             </div>
@@ -948,7 +843,7 @@
       <aside class="side-stack right-stack">
         <section class="panel next-panel">
           <div class="panel-head">
-            <span class="panel-title">Next / 预览</span>
+            <span class="panel-title">接下来</span>
             <span class="panel-index">03</span>
           </div>
           <div class="preview-wrap next-wrap"><canvas id="nextCanvas" width="190" height="245" aria-label="后续方块预览"></canvas></div>
@@ -956,14 +851,14 @@
 
         <section class="panel stats-panel">
           <div class="hero-score">
-            <div class="metric-label">Score / 得分</div>
+            <div class="metric-label">得分</div>
             <div class="score-value" id="scoreText">000000</div>
             <div class="best-row"><span>个人最佳</span><strong id="bestText">000000</strong></div>
             <div class="score-sync" id="scoreSyncText">登录游戏厅后同步最高分</div>
           </div>
           <div class="stats-grid">
-            <div class="stat"><div class="metric-label">Lines</div><strong id="linesText">0</strong></div>
-            <div class="stat"><div class="metric-label">Level</div><strong id="levelText">1</strong></div>
+            <div class="stat"><div class="metric-label">消行</div><strong id="linesText">0</strong></div>
+            <div class="stat"><div class="metric-label">等级</div><strong id="levelText">1</strong></div>
           </div>
           <div class="energy-wrap">
             <div class="energy-head"><span>升级进度</span><strong id="progressText">0 / 10</strong></div>
@@ -981,13 +876,13 @@
 
     <section class="mobile-controls" aria-label="触屏控制">
       <div class="mobile-grid">
-        <button class="touch-button small-text" type="button" data-action="hold">HOLD</button>
-        <button class="touch-button" type="button" data-action="rotate-left">↺</button>
-        <button class="touch-button" type="button" data-action="rotate">↻</button>
-        <button class="touch-button" type="button" data-action="left">←</button>
-        <button class="touch-button" type="button" data-action="down">↓</button>
-        <button class="touch-button" type="button" data-action="right">→</button>
-        <button class="touch-button accent small-text" style="grid-column: span 6" type="button" data-action="drop">HARD DROP · 瞬间落地</button>
+        <button class="touch-button" type="button" data-action="left" aria-label="左移"><b aria-hidden="true">←</b><span>左移</span></button>
+        <button class="touch-button" type="button" data-action="down" aria-label="下移"><b aria-hidden="true">↓</b><span>下移</span></button>
+        <button class="touch-button" type="button" data-action="right" aria-label="右移"><b aria-hidden="true">→</b><span>右移</span></button>
+        <button class="touch-button small-text" type="button" data-action="hold" aria-label="暂存方块">暂存</button>
+        <button class="touch-button" type="button" data-action="rotate-left" aria-label="左旋"><b aria-hidden="true">↺</b><span>左旋</span></button>
+        <button class="touch-button" type="button" data-action="rotate" aria-label="右旋"><b aria-hidden="true">↻</b><span>右旋</span></button>
+        <button class="touch-button accent small-text" type="button" data-action="drop">瞬间落地</button>
       </div>
     </section>
 
@@ -1109,12 +1004,8 @@
       let overlayMode = "start";
       let repeatTimer = null;
       let repeatInterval = null;
+      let repeatPointer = null;
       const authClient = window.gameAuth && window.gameAuth.client;
-      const mobileUnsupported = window.matchMedia("(max-width: 620px)");
-
-      function isMobileUnsupported() {
-        return mobileUnsupported.matches;
-      }
 
       function setScoreSyncState(text, status = "") {
         ui.scoreSync.textContent = text;
@@ -1398,7 +1289,9 @@
       }
 
       function newGame() {
-        if (isMobileUnsupported()) return;
+        clearRepeater();
+        ui.pauseButton.setAttribute("aria-label", "暂停游戏");
+        ui.pauseButton.setAttribute("aria-pressed", "false");
         initAudio();
         board = createBoard();
         queue = [];
@@ -1427,9 +1320,12 @@
       function togglePause(forcePause = false) {
         if (state === "idle" || state === "gameover") return;
         if (state === "playing" || forcePause) {
+          clearRepeater();
           state = "paused";
           overlayMode = "paused";
-          showOverlay("System paused", "暂停中", "你的方块已被冻结。按 P、Esc 或按钮继续游戏。", "继续游戏");
+          ui.pauseButton.setAttribute("aria-label", "继续游戏");
+          ui.pauseButton.setAttribute("aria-pressed", "true");
+          showOverlay("System paused", "暂停中", "点下方按钮继续，也可以按 P 或 Esc。", "继续游戏");
           ui.flow.textContent = "Paused";
           ui.flow.classList.remove("active");
           playSound("pause");
@@ -1437,6 +1333,8 @@
           state = "playing";
           lastTime = performance.now();
           overlayMode = "playing";
+          ui.pauseButton.setAttribute("aria-label", "暂停游戏");
+          ui.pauseButton.setAttribute("aria-pressed", "false");
           ui.overlay.classList.add("hidden");
           ui.flow.textContent = combo > 0 ? `Flow ×${combo + 1}` : "In Flow";
           ui.flow.classList.add("active");
@@ -1445,6 +1343,7 @@
       }
 
       function endGame() {
+        clearRepeater();
         state = "gameover";
         overlayMode = "gameover";
         current = null;
@@ -1465,6 +1364,7 @@
       }
 
       function showOverlay(eyebrow, title, text, buttonText) {
+        ui.overlay.dataset.mode = overlayMode;
         ui.overlayEyebrow.textContent = eyebrow;
         ui.overlayTitle.textContent = title;
         ui.overlayText.textContent = text;
@@ -1748,9 +1648,9 @@
           holdCtx.save();
           holdCtx.textAlign = "center";
           holdCtx.fillStyle = "rgba(145,185,174,.45)";
-          holdCtx.font = "700 9px Inter, system-ui, sans-serif";
+          holdCtx.font = "700 18px system-ui, sans-serif";
           holdCtx.letterSpacing = "2px";
-          holdCtx.fillText("EMPTY", holdCanvas.width / 2, holdCanvas.height / 2 + 4);
+          holdCtx.fillText("—", holdCanvas.width / 2, holdCanvas.height / 2 + 4);
           holdCtx.restore();
         }
 
@@ -1868,6 +1768,7 @@
         window.clearInterval(repeatInterval);
         repeatTimer = null;
         repeatInterval = null;
+        repeatPointer = null;
       }
 
       function gameLoop(time = performance.now()) {
@@ -1895,7 +1796,6 @@
       }
 
       ui.primaryButton.addEventListener("click", () => {
-        if (isMobileUnsupported()) return;
         if (overlayMode === "paused") togglePause();
         else newGame();
       });
@@ -1904,8 +1804,8 @@
       ui.soundButton.addEventListener("click", toggleSound);
 
       document.addEventListener("keydown", event => {
-        if (isMobileUnsupported()) return;
         const key = event.key.toLowerCase();
+        if (key === " " && event.target.closest?.(".touch-button, .icon-button")) return;
         const prevent = ["arrowleft", "arrowright", "arrowdown", "arrowup", "a", "d", "s", "w", " ", "z", "x", "c", "shift", "p", "escape", "r"];
         if (prevent.includes(key)) event.preventDefault();
         if (event.repeat && ["arrowup", "w", "z", "x", "c", "shift", "p", "escape", "r", " "].includes(key)) return;
@@ -1940,19 +1840,24 @@
       document.querySelectorAll("[data-action]").forEach(button => {
         const action = button.dataset.action;
         button.addEventListener("pointerdown", event => {
-          if (isMobileUnsupported()) return;
           event.preventDefault();
-          clearRepeater();
+          if (state !== "playing") return;
           handleAction(action);
           if (["left", "right", "down"].includes(action)) {
+            clearRepeater();
+            repeatPointer = event.pointerId;
+            button.setPointerCapture(event.pointerId);
             repeatTimer = window.setTimeout(() => {
               repeatInterval = window.setInterval(() => handleAction(action), action === "down" ? 55 : 82);
             }, 180);
           }
         });
-        button.addEventListener("pointerup", clearRepeater);
-        button.addEventListener("pointercancel", clearRepeater);
-        button.addEventListener("pointerleave", clearRepeater);
+        button.addEventListener("lostpointercapture", event => {
+          if (event.pointerId === repeatPointer) clearRepeater();
+        });
+        button.addEventListener("click", event => {
+          if (event.detail === 0 && state === "playing") handleAction(action);
+        });
       });
 
       document.addEventListener("visibilitychange", () => {
@@ -1961,10 +1866,6 @@
 
       window.addEventListener("blur", () => {
         if (state === "playing") togglePause(true);
-      });
-
-      mobileUnsupported.addEventListener("change", event => {
-        if (event.matches && state === "playing") togglePause(true);
       });
 
       ui.soundOn.style.display = soundEnabled ? "block" : "none";
