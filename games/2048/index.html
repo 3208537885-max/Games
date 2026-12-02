@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-phase="ready">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,6 +7,7 @@
   <title>2048 · 小游戏大合集</title>
   <style>
     :root {
+      color-scheme: dark;
       --ink: #f4f3ee;
       --muted: #a9b0bc;
       --canvas: #11131c;
@@ -98,8 +99,7 @@
     .overlay-card { width: min(100%, 300px); text-align: center; }
     .overlay-card h2 { margin: 0; font-size: 28px; }
     .overlay-card p { margin: 10px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
-    .primary-button, .direction-button { border: 0; color: #15200c; background: var(--lime); font-weight: 900; cursor: pointer; }
-    .primary-button { min-height: 43px; width: 100%; border-radius: 5px; font-size: 13px; }
+    .primary-button { min-height: 43px; width: 100%; border: 0; border-radius: 5px; color: #15200c; background: var(--lime); font-size: 13px; font-weight: 900; cursor: pointer; }
     .primary-button:hover { filter: brightness(1.08); }
     .side-stack { display: grid; gap: 14px; }
     .score-card { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; background: var(--line); }
@@ -109,13 +109,6 @@
     .info-card { padding: 18px; }
     .info-card h2 { margin: 0 0 10px; font-size: 16px; }
     .info-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .control-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 15px; }
-    .direction-button { min-height: 42px; border: 1px solid rgba(200, 255, 95, .35); border-radius: 5px; color: var(--ink); background: transparent; font-size: 18px; }
-    .direction-button[data-direction="up"] { grid-column: 2; }
-    .direction-button[data-direction="left"] { grid-column: 1; grid-row: 2; }
-    .direction-button[data-direction="down"] { grid-column: 2; grid-row: 2; }
-    .direction-button[data-direction="right"] { grid-column: 3; grid-row: 2; }
-    .direction-button:active { transform: scale(.95); background: rgba(200, 255, 95, .15); }
     .secondary-button { width: 100%; min-height: 40px; margin-top: 14px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); background: transparent; font-size: 12px; cursor: pointer; }
     .secondary-button:hover { color: var(--ink); border-color: rgba(244, 243, 238, .35); }
     footer { border-top: 1px solid var(--line); }
@@ -127,8 +120,8 @@
       .tile { animation-duration: 1ms !important; animation-delay: 0ms !important; }
     }
   </style>
-  <link rel="stylesheet" href="mobile.css" media="(max-width: 790px), (max-width: 1100px) and (pointer: coarse)">
-  <meta name="theme-color" content="#eef1ff" media="(max-width: 790px), (max-width: 1100px) and (pointer: coarse)">
+  <link rel="stylesheet" id="mobileLayout" href="mobile.css?v=0.2.7" media="(max-width: 790px), (max-width: 1100px) and (pointer: coarse)">
+  <meta name="theme-color" content="#10141f" media="(max-width: 790px), (max-width: 1100px) and (pointer: coarse)">
   <meta name="theme-color" content="#11131c">
 </head>
 <body>
@@ -156,7 +149,7 @@
       <section class="game-layout" aria-label="2048 游戏区域">
         <section class="board-panel">
           <div class="board-head"><span class="board-label">4 × 4</span><span class="board-state" id="boardState">准备开始</span></div>
-          <div class="board" id="board" data-phase="ready" aria-label="2048 棋盘" role="application">
+          <div class="board" id="board" aria-label="2048 棋盘" role="application">
             <div class="board-overlay" id="boardOverlay">
               <div class="overlay-card">
                 <div class="merge-example" aria-hidden="true"><b>2</b><i>+</i><b>2</b><i>=</i><b>4</b></div>
@@ -175,14 +168,8 @@
           </section>
           <section class="info-card">
             <h2>移动棋盘</h2>
-            <span class="mobile-hint">滑动棋盘或轻点方向键</span>
-            <p>电脑使用方向键或 WASD，手机可以滑动棋盘，也可以使用下方按钮。</p>
-            <div class="control-grid" aria-label="方向控制">
-              <button class="direction-button" type="button" data-direction="left" aria-label="向左">←</button>
-              <button class="direction-button" type="button" data-direction="up" aria-label="向上">↑</button>
-              <button class="direction-button" type="button" data-direction="down" aria-label="向下">↓</button>
-              <button class="direction-button" type="button" data-direction="right" aria-label="向右">→</button>
-            </div>
+            <span class="mobile-hint">上下左右滑动，合并相同数字</span>
+            <p>使用方向键或 WASD 移动数字。</p>
             <button class="secondary-button" id="resetButton" type="button">重新开始</button>
           </section>
           <section class="desktop-game-leaderboard" data-game-leaderboard="2048" data-game-title="2048" aria-label="2048 排行榜"></section>
@@ -204,6 +191,7 @@
       const SIZE = 4;
       const STORAGE_KEY = "2048-best";
       const boardElement = document.getElementById("board");
+      const mobileLayout = window.matchMedia(document.getElementById("mobileLayout").media);
       const ui = {
         state: document.getElementById("boardState"),
         score: document.getElementById("scoreValue"),
@@ -260,7 +248,8 @@
         score = 0;
         won = false;
         playing = true;
-        boardElement.dataset.phase = "playing";
+        swipeStart = null;
+        document.documentElement.dataset.phase = "playing";
         ui.overlay.hidden = true;
         const spawned = [spawnTile(), spawnTile()].filter(Boolean);
         render([], spawned);
@@ -364,7 +353,8 @@
         ui.title.textContent = "没有空位了";
         ui.copy.textContent = `本局得分 ${score.toLocaleString("zh-CN")}，再试一次看看能否走得更远。`;
         ui.primary.textContent = "再来一局";
-        boardElement.dataset.phase = "ended";
+        swipeStart = null;
+        document.documentElement.dataset.phase = "ended";
         ui.overlay.hidden = false;
         void syncScoreToLeaderboard(score);
         void window.gameProgress?.recordCompletion("2048");
@@ -428,24 +418,39 @@
       }
 
       document.addEventListener("keydown", handleKey, { passive: false });
-      document.querySelectorAll("[data-direction]").forEach(button => button.addEventListener("click", () => move(button.dataset.direction)));
       ui.primary.addEventListener("click", startGame);
       document.getElementById("resetButton").addEventListener("click", startGame);
-      boardElement.addEventListener("pointerdown", event => {
-        if (playing && event.isPrimary && event.pointerType !== "mouse") {
-          swipeStart = { x: event.clientX, y: event.clientY };
-          boardElement.setPointerCapture(event.pointerId);
+      document.body.addEventListener("pointerdown", event => {
+        if (!event.isPrimary) {
+          swipeStart = null;
+          return;
         }
+        if (!playing || event.pointerType === "mouse" || event.button !== 0) return;
+        if (event.target.closest("a, button, .desktop-game-leaderboard")) return;
+        if (!mobileLayout.matches && !boardElement.contains(event.target)) return;
+
+        swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        boardElement.setPointerCapture(event.pointerId);
       });
+
+      // Cancel native single-finger panning even when a drag leaves the board.
+      document.body.addEventListener("touchmove", event => {
+        if (swipeStart && event.touches.length === 1 && event.cancelable) event.preventDefault();
+      }, { passive: false });
+
       boardElement.addEventListener("pointerup", event => {
-        if (!event.isPrimary || !swipeStart) return;
+        if (event.pointerId !== swipeStart?.id) return;
         const dx = event.clientX - swipeStart.x;
         const dy = event.clientY - swipeStart.y;
         swipeStart = null;
         if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
         move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
       });
-      boardElement.addEventListener("pointercancel", event => { if (event.isPrimary) swipeStart = null; });
+      function cancelSwipe(event) {
+        if (event.pointerId === swipeStart?.id) swipeStart = null;
+      }
+      boardElement.addEventListener("pointercancel", cancelSwipe);
+      boardElement.addEventListener("lostpointercapture", cancelSwipe);
 
       board = emptyBoard();
       render();
