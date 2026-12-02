@@ -1,0 +1,15 @@
+# Leave the retirement notices at the old game URLs.
+exclude:
+  - dream-campus
+  - games/dream-campus/game/assets
+  - games/dream-campus/game/src
+  - games/dream-campus/game/config.js
+  - games/dream-campus/game/styles.css
+  - games/unwritten-years/src
+  - games/unwritten-years/config.js
+  - games/unwritten-years/cover.svg
+  - games/unwritten-years/game-manifest.json
+  - games/unwritten-years/styles.css
+  - unwritten-years-shu-v3.0.0.zip
+  - supabase-setup.sql
+  - supabase

@@ -81,7 +81,7 @@ create policy "排行榜允许公开读取"
 on public.game_scores
 for select
 to anon, authenticated
-using (true);
+using (game_slug not in ('dream-campus', 'unwritten-years'));
 
 drop function if exists public.submit_score(text, integer);
 drop function if exists public.submit_score(text, text, integer);
@@ -106,6 +106,9 @@ begin
 
   if p_game_slug is null or p_game_slug !~ '^[a-z0-9-]{1,40}$' then
     raise exception 'invalid game slug';
+  end if;
+  if p_game_slug in ('dream-campus', 'unwritten-years') then
+    raise exception 'game retired';
   end if;
 
   if p_difficulty is null or p_difficulty not in ('low', 'normal', 'high', 'infinite') then
@@ -160,7 +163,6 @@ as $$
       and (
         (game_slug = 'snake' and difficulty = 'high')
         or (game_slug in ('tetris', '2048', 'breakout') and difficulty = 'normal')
-        or (game_slug = 'dream-campus' and difficulty = 'infinite')
       )
   ),
   game_leaders as (
@@ -223,6 +225,9 @@ declare
 begin
   if p_game_slug is null or p_game_slug !~ '^[a-z0-9-]{1,40}$' then
     raise exception 'invalid game slug';
+  end if;
+  if p_game_slug in ('dream-campus', 'unwritten-years') then
+    raise exception 'game retired';
   end if;
   if auth.uid() is null then
     raise exception 'not authenticated';
