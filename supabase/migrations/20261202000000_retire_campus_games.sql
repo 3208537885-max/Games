@@ -34,7 +34,7 @@ begin
     raise exception 'game retired';
   end if;
 
-  if p_difficulty is null or p_difficulty not in ('low', 'normal', 'high', 'infinite') then
+  if p_difficulty is null or p_difficulty not in ('low', 'normal', 'high') then
     raise exception 'invalid difficulty';
   end if;
 
