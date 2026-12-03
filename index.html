@@ -181,6 +181,16 @@
     .cover-grid-2048 span:nth-child(3), .cover-grid-2048 span:nth-child(12) { color: #fff; background: #ff8072; }
     .cover-grid-2048 span:nth-child(5), .cover-grid-2048 span:nth-child(10) { color: #fff; background: #9b82ff; }
     .cover-grid-2048 span:nth-child(8) { color: #102026; background: #c8ff5f; }
+    .cover-pitch { background: radial-gradient(#a583d8 1px, transparent 1.5px) center / 11px 11px, #482598; }
+    .pitch-cover-cards { position: relative; width: min(82%, 282px); height: 166px; }
+    .pitch-cover-cards span {
+      position: absolute; display: grid; place-content: center; width: 58%; min-height: 112px; padding: 10px;
+      border: 2px solid #211832; border-radius: 4px; color: #211832; background: #ffda73;
+      box-shadow: 6px 6px #211832; font-size: clamp(18px, 3vw, 26px); font-weight: 900;
+    }
+    .pitch-cover-cards span:first-child { top: 10px; left: 2%; transform: rotate(-10deg); }
+    .pitch-cover-cards span:last-child { top: 43px; right: 2%; transform: rotate(9deg); background: #f8a4cc; }
+    .pitch-cover-cards small { font-size: 11px; }
     .cover-snake { background: #0e2c28; }
     .cover-snake::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(200, 255, 95, .12), transparent 52%), repeating-linear-gradient(0deg, rgba(88, 213, 232, .06) 0 1px, transparent 1px 21px), repeating-linear-gradient(90deg, rgba(88, 213, 232, .06) 0 1px, transparent 1px 21px); }
     .cover-snake-track { position: relative; width: 178px; height: 132px; border: 2px solid rgba(200, 255, 95, .7); border-radius: 42% 18% 36% 19%; transform: rotate(-7deg); box-shadow: 0 0 34px rgba(200, 255, 95, .22); }
@@ -249,7 +259,7 @@
       小游戏大合集
     </a>
     <div class="account-area">
-      <a class="version-link" href="changelog/" aria-label="浏览更新日志，当前版本 0.2.7"><span class="version-label">更新日志</span><span>v0.2.7</span></a>
+      <a class="version-link" href="changelog/" aria-label="浏览更新日志，当前版本 0.2.8"><span class="version-label">更新日志</span><span>v0.2.8</span></a>
       <a class="version-link" href="matches/" aria-label="浏览联机对局记录"><span>对局记录</span></a>
       <span class="auth-state" id="authState">未登录</span>
       <button class="account-button" id="authOpenButton" type="button">登录</button>
@@ -369,7 +379,7 @@
     <section class="library" aria-labelledby="multi-title">
       <div class="section-head">
         <h2 id="multi-title">多人游戏</h2>
-        <span class="section-count">01 / 01</span>
+        <span class="section-count">02 / 02</span>
       </div>
       <div class="game-grid">
         <article class="game-card">
@@ -386,6 +396,17 @@
             </div>
           </a>
         </article>
+        <a class="game-card" href="games/absurd-pitch/" aria-label="试玩离谱提案">
+          <div class="game-cover art-cover cover-pitch" aria-hidden="true">
+            <div class="pitch-cover-cards"><span><small>题卡</small>_____。</span><span><small>答卡</small>临期永恒</span></div>
+          </div>
+          <div class="game-content">
+            <div class="game-meta"><span>派对卡牌试玩</span><span>单人 / 3–6 人同桌</span></div>
+            <h3 class="game-name">离谱提案</h3>
+            <p class="game-description">反人类牌风格的填空接梗。选一张答卡，或自己写一句，看看谁的回答最离谱。</p>
+            <span class="play-link">进入试玩</span>
+          </div>
+        </a>
       </div>
     </section>
 
