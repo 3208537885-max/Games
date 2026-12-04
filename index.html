@@ -96,10 +96,6 @@
     .mini-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
     .mini-title { font-size: 12px; font-weight: 800; }
     .mini-scope { color: var(--muted); font: 600 10px ui-monospace, SFMono-Regular, Consolas, monospace; }
-    .mini-difficulty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 12px 0 10px; }
-    .mini-difficulty[hidden] { display: none; }
-    .mini-difficulty button { min-width: 0; min-height: 26px; padding: 0 3px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: transparent; font-size: 10px; cursor: pointer; }
-    .mini-difficulty button.active { border-color: rgba(200, 255, 95, .62); color: #10160e; background: var(--lime); font-weight: 800; }
     .mini-list { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
     .mini-row { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 5px; align-items: center; min-width: 0; }
     .mini-rank { color: var(--lime); font: 700 10px ui-monospace, SFMono-Regular, Consolas, monospace; }
@@ -181,29 +177,6 @@
     .cover-grid-2048 span:nth-child(3), .cover-grid-2048 span:nth-child(12) { color: #fff; background: #ff8072; }
     .cover-grid-2048 span:nth-child(5), .cover-grid-2048 span:nth-child(10) { color: #fff; background: #9b82ff; }
     .cover-grid-2048 span:nth-child(8) { color: #102026; background: #c8ff5f; }
-    .cover-pitch { background: radial-gradient(#a583d8 1px, transparent 1.5px) center / 11px 11px, #482598; }
-    .pitch-cover-cards { position: relative; width: min(82%, 282px); height: 166px; }
-    .pitch-cover-cards span {
-      position: absolute; display: grid; place-content: center; width: 58%; min-height: 112px; padding: 10px;
-      border: 2px solid #211832; border-radius: 4px; color: #211832; background: #ffda73;
-      box-shadow: 6px 6px #211832; font-size: clamp(18px, 3vw, 26px); font-weight: 900;
-    }
-    .pitch-cover-cards span:first-child { top: 10px; left: 2%; transform: rotate(-10deg); }
-    .pitch-cover-cards span:last-child { top: 43px; right: 2%; transform: rotate(9deg); background: #f8a4cc; }
-    .pitch-cover-cards small { font-size: 11px; }
-    .cover-snake { background: #0e2c28; }
-    .cover-snake::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(200, 255, 95, .12), transparent 52%), repeating-linear-gradient(0deg, rgba(88, 213, 232, .06) 0 1px, transparent 1px 21px), repeating-linear-gradient(90deg, rgba(88, 213, 232, .06) 0 1px, transparent 1px 21px); }
-    .cover-snake-track { position: relative; width: 178px; height: 132px; border: 2px solid rgba(200, 255, 95, .7); border-radius: 42% 18% 36% 19%; transform: rotate(-7deg); box-shadow: 0 0 34px rgba(200, 255, 95, .22); }
-    .cover-snake-track::before { content: ""; position: absolute; left: 32px; bottom: -2px; width: 95px; height: 68px; border: 16px solid #58d5e8; border-top: 0; border-left-color: transparent; border-radius: 0 0 60px 0; }
-    .cover-snake-track::after { content: ""; position: absolute; right: 24px; top: 23px; width: 18px; height: 18px; border-radius: 50%; background: #ff8072; box-shadow: 0 0 20px rgba(255, 128, 114, .8); }
-    .cover-breakout { background: #22162b; }
-    .cover-breakout::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 128, 114, .16), transparent 48%), repeating-linear-gradient(90deg, rgba(244, 243, 238, .06) 0 1px, transparent 1px 24px); }
-    .cover-bricks { position: relative; display: grid; grid-template-columns: repeat(5, 31px); gap: 7px; transform: skewY(-5deg); }
-    .cover-bricks span { height: 18px; border-radius: 3px; background: #ff8072; box-shadow: 0 0 12px rgba(255, 128, 114, .34); }
-    .cover-bricks span:nth-child(2n) { background: #c8ff5f; box-shadow: 0 0 12px rgba(200, 255, 95, .28); }
-    .cover-bricks span:nth-child(3n) { background: #58d5e8; box-shadow: 0 0 12px rgba(88, 213, 232, .3); }
-    .cover-paddle { position: absolute; left: 50%; bottom: 36px; width: 84px; height: 9px; border-radius: 99px; background: #f4f3ee; transform: translateX(-50%); box-shadow: 0 0 14px rgba(244, 243, 238, .6); }
-    .cover-ball { position: absolute; left: 52%; bottom: 58px; width: 12px; height: 12px; border-radius: 50%; background: #ffc763; box-shadow: 0 0 16px rgba(255, 199, 99, .8); }
     .art-cover .cover-scan { background: linear-gradient(180deg, rgba(12, 16, 21, 0), rgba(12, 16, 21, .34)); }
     .game-content { display: flex; min-height: 164px; flex: 1; flex-direction: column; padding: 18px; }
     .game-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font: 600 11px ui-monospace, SFMono-Regular, Consolas, monospace; }
@@ -259,8 +232,7 @@
       小游戏大合集
     </a>
     <div class="account-area">
-      <a class="version-link" href="changelog/" aria-label="浏览更新日志，当前版本 0.2.8"><span class="version-label">更新日志</span><span>v0.2.8</span></a>
-      <a class="version-link" href="matches/" aria-label="浏览联机对局记录"><span>对局记录</span></a>
+      <a class="version-link" href="changelog/" aria-label="浏览更新日志，当前版本 0.2.9"><span class="version-label">更新日志</span><span>v0.2.9</span></a>
       <span class="auth-state" id="authState">未登录</span>
       <button class="account-button" id="authOpenButton" type="button">登录</button>
       <button class="account-button secondary" id="authSettingsButton" type="button" hidden>账号设置</button>
@@ -274,7 +246,7 @@
         <p class="eyebrow">SELECT A GAME</p>
         <h1 id="page-title">小游戏大合集</h1>
       </div>
-      <div><p class="intro-copy">每个游戏都有自己的一扇入口。选择一个，直接开始。</p><span class="play-count">累计完成 <strong id="totalPlayCount">--</strong> 局</span></div>
+      <div><p class="intro-copy">选一个游戏，直接开始。</p><span class="play-count">累计完成 <strong id="totalPlayCount">--</strong> 局</span></div>
     </section>
 
     <div class="home-content">
@@ -282,7 +254,7 @@
     <section class="library" aria-labelledby="single-title">
       <div class="section-head">
         <h2 id="single-title">单人游戏</h2>
-        <span class="section-count">04 / 04</span>
+        <span class="section-count">02 / 02</span>
       </div>
 
       <div class="game-grid">
@@ -326,122 +298,13 @@
           </aside>
         </div>
 
-        <div class="game-entry">
-          <a class="game-card" href="games/snake/" aria-label="开始游玩贪吃蛇">
-            <div class="game-cover art-cover cover-snake" aria-hidden="true">
-              <div class="cover-snake-track"></div>
-              <div class="cover-scan"></div>
-            </div>
-            <div class="game-content">
-              <div class="game-meta"><span>ARCADE / 004</span><span>2026</span></div>
-              <h3 class="game-name">贪吃蛇</h3>
-              <p class="game-description">低、中、高三档速度，穿过边界继续前进。</p>
-              <span class="play-link">开始游戏</span>
-            </div>
-          </a>
-          <aside class="mini-leaderboard" data-leaderboard="snake" data-difficulty="normal">
-            <div class="mini-head"><span class="mini-title">贪吃蛇榜</span><span class="mini-scope">中</span></div>
-            <div class="mini-difficulty" role="group" aria-label="贪吃蛇排行榜难度">
-              <button type="button" data-mini-difficulty="low">低</button>
-              <button type="button" data-mini-difficulty="normal" class="active">中</button>
-              <button type="button" data-mini-difficulty="high">高</button>
-            </div>
-            <ol class="mini-list"><li class="mini-empty">正在读取...</li></ol>
-            <span class="mini-status">正在读取</span>
-          </aside>
-        </div>
-
-        <div class="game-entry">
-          <a class="game-card" href="games/breakout/" aria-label="开始游玩打砖块">
-            <div class="game-cover art-cover cover-breakout" aria-hidden="true">
-              <div class="cover-bricks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-              <div class="cover-paddle"></div>
-              <div class="cover-ball"></div>
-              <div class="cover-scan"></div>
-            </div>
-            <div class="game-content">
-              <div class="game-meta"><span>ARCADE / 005</span><span>2026</span></div>
-              <h3 class="game-name">打砖块</h3>
-              <p class="game-description">开局 6 行砖块，清空任意一行后顶部立刻补上一行。</p>
-              <span class="play-link">开始游戏</span>
-            </div>
-          </a>
-          <aside class="mini-leaderboard" data-leaderboard="breakout" data-difficulty="normal">
-            <div class="mini-head"><span class="mini-title">打砖块榜</span><span class="mini-scope">普通</span></div>
-            <ol class="mini-list"><li class="mini-empty">正在读取...</li></ol>
-            <span class="mini-status">正在读取</span>
-          </aside>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="library" aria-labelledby="multi-title">
-      <div class="section-head">
-        <h2 id="multi-title">多人游戏</h2>
-        <span class="section-count">02 / 02</span>
-      </div>
-      <div class="game-grid">
-        <article class="game-card">
-          <a href="games/2048-versus/" aria-label="进入双人 2048 限时竞速">
-            <div class="game-cover art-cover cover-2048" aria-hidden="true">
-              <div class="cover-grid-2048"><span>2</span><span>4</span><span>8</span><span>16</span><span>VS</span><span>64</span><span>128</span><span>256</span><span>512</span><span>1024</span><span>·</span><span>2048</span></div>
-              <div class="cover-scan"></div>
-            </div>
-            <div class="game-content">
-              <div class="game-meta"><span>MULTI / 001</span><span>2 PLAYERS</span></div>
-              <h3 class="game-name">2048 限时竞速</h3>
-              <p class="game-description">创建一个分享链接，邀请朋友进入同一房间，在 90 秒内比拼分数。</p>
-              <span class="play-link">创建或加入房间</span>
-            </div>
-          </a>
-        </article>
-        <a class="game-card" href="games/absurd-pitch/" aria-label="试玩离谱提案">
-          <div class="game-cover art-cover cover-pitch" aria-hidden="true">
-            <div class="pitch-cover-cards"><span><small>题卡</small>_____。</span><span><small>答卡</small>临期永恒</span></div>
-          </div>
-          <div class="game-content">
-            <div class="game-meta"><span>派对卡牌试玩</span><span>单人 / 3–6 人同桌</span></div>
-            <h3 class="game-name">离谱提案</h3>
-            <p class="game-description">反人类牌风格的填空接梗。选一张答卡，或自己写一句，看看谁的回答最离谱。</p>
-            <span class="play-link">进入试玩</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section class="library" aria-labelledby="tests-title">
-      <div class="section-head">
-        <h2 id="tests-title">小工具</h2>
-        <span class="section-count">01 / 01</span>
-      </div>
-      <div class="game-grid">
-        <div class="game-entry">
-          <a class="game-card" href="games/reaction/" aria-label="开始反应速度测试">
-            <div class="game-cover" aria-hidden="true">
-              <img src="assets/reaction-cover.png" alt="" width="1280" height="720">
-              <div class="cover-scan"></div>
-            </div>
-            <div class="game-content">
-              <div class="game-meta"><span>TEST / 001</span><span>2026</span></div>
-              <h3 class="game-name">反应速度</h3>
-              <p class="game-description">Human Benchmark 风格的即时反应挑战，时间越低越好。</p>
-              <span class="play-link">开始测试</span>
-            </div>
-          </a>
-          <aside class="mini-leaderboard" data-leaderboard="reaction-average" data-difficulty="normal">
-            <div class="mini-head"><span class="mini-title">五次平均榜</span><span class="mini-scope">越低越好</span></div>
-            <ol class="mini-list"><li class="mini-empty">正在读取...</li></ol>
-            <span class="mini-status">正在读取</span>
-          </aside>
-        </div>
       </div>
     </section>
     </div>
 
     <aside class="overall-leaderboard" aria-labelledby="overallTitle">
-      <div class="overall-head"><h2 class="overall-title" id="overallTitle">总积分榜</h2><span class="overall-scope">联网计分游戏</span></div>
-      <p class="overall-rule">每项最高 100 分，按与当前第一成绩的比例换算。贪吃蛇仅统计高速成绩。</p>
+      <div class="overall-head"><h2 class="overall-title" id="overallTitle">总积分榜</h2><span class="overall-scope">俄罗斯方块 / 2048</span></div>
+      <p class="overall-rule">两款游戏各计 100 分，按与当前第一名成绩的比例换算。</p>
       <ol class="overall-list" id="overallList"><li class="overall-empty">正在读取...</li></ol>
       <span class="overall-status" id="overallStatus">正在读取</span>
     </aside>
@@ -634,9 +497,7 @@
             score.className = "mini-score";
             rank.textContent = String(index + 1).padStart(2, "0");
             player.textContent = currentUser && row.user_id === currentUser.id ? "你" : (profile && (profile.nickname || profile.username)) || `玩家 ${row.user_id.slice(0, 6)}`;
-            score.textContent = (node.dataset.leaderboard === "reaction" || node.dataset.leaderboard === "reaction-average")
-              ? `${Number(row.high_score || 0)} ms`
-              : Number(row.high_score || 0).toLocaleString("zh-CN");
+            score.textContent = Number(row.high_score || 0).toLocaleString("zh-CN");
             item.append(rank, player, score);
             list.append(item);
           });
@@ -651,13 +512,12 @@
         }
         const game = node.dataset.leaderboard;
         const difficulty = node.dataset.difficulty || "normal";
-        const ascending = game === "reaction" || game === "reaction-average";
         const { data, error } = await client
           .from("game_scores")
           .select("user_id, high_score, updated_at")
           .eq("game_slug", game)
           .eq("difficulty", difficulty)
-          .order("high_score", { ascending })
+          .order("high_score", { ascending: false })
           .order("updated_at", { ascending: true })
           .limit(5);
         if (error) {
@@ -737,18 +597,6 @@
         void loadOverallLeaderboard();
         void loadTotalPlayCount();
       }
-
-      leaderboardNodes.forEach(node => {
-        node.querySelectorAll("[data-mini-difficulty]").forEach(button => {
-          button.addEventListener("click", () => {
-            const difficulty = button.dataset.miniDifficulty;
-            node.dataset.difficulty = difficulty;
-            node.querySelector(".mini-scope").textContent = difficulty === "low" ? "低" : difficulty === "high" ? "高" : "中";
-            node.querySelectorAll("[data-mini-difficulty]").forEach(item => item.classList.toggle("active", item === button));
-            void loadLeaderboard(node);
-          });
-        });
-      });
 
       async function updateAccount(username, password) {
         if (!currentUser) {

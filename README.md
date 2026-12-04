@@ -10,35 +10,13 @@
 |-- changelog/
 |   `-- index.html         # 横向时间线更新日志
 |-- matches/
-|   `-- index.html         # 联机对局记录
-|-- assets/
-|   `-- reaction-cover.png # 反应速度封面
+|   `-- index.html         # 历史联机对局记录
 `-- games/
-    `-- 2048/
-        `-- index.html     # 2048
-    `-- breakout/
-        `-- index.html     # 打砖块
-    `-- snake/
-        `-- index.html     # 贪吃蛇
-    `-- tetra/
-        `-- index.html     # 俄罗斯方块
-    `-- reaction/
-        `-- index.html     # 反应速度测试
-    `-- 2048-versus/
-        `-- index.html     # 双人 2048 限时竞速
-    `-- absurd-pitch/
-        `-- index.html     # 离谱提案派对卡牌试玩
-    `-- dream-campus/
-        `-- index.html     # 水课梦魇下线提示
-    `-- unwritten-years/
-        `-- index.html     # 未完的四年 · 上大下线提示
+    |-- 2048/index.html    # 2048
+    `-- tetra/index.html   # 俄罗斯方块
 ```
 
-当前单人游戏包括俄罗斯方块、2048、贪吃蛇和打砖块；游戏页面都支持桌面操作，并针对手机触屏做了响应式适配。
-
-多人游戏目前提供双人 2048 限时竞速。登录玩家创建房间后会获得一个可分享链接；另一位玩家打开链接并填写显示名称即可匿名加入。双方就绪后由房主开始 90 秒比赛，棋盘、成绩和结束状态会同步。结束后的双方得分与胜负会保存在 `matches/` 对局记录页。
-
-《离谱提案》支持单人试玩和 3–6 人同设备轮流出牌。每轮可选预设答卡或自写一句，当前对局在浏览器内运行。
+游戏厅提供俄罗斯方块和单人 2048，两款都支持桌面和手机。其余游戏的旧链接显示下线提示。
 
 ## 新增游戏
 
@@ -56,11 +34,9 @@
 
 在 Supabase Dashboard 依次打开 `Authentication`、`Providers`、`Email`，关闭 `Confirm email` 和 `Secure email change`。前者让用户名注册后可立即登录，后者让改用户名时不需要确认内部邮箱。
 
-启用联机功能后，也需要重新运行最新版 `supabase-setup.sql`。其中会创建联机房间和玩家表，并将它们加入 Supabase Realtime publication；若 SQL Editor 提示没有权限修改 publication，请在 Database 的 Replication 页面手动勾选 `multiplayer_rooms` 和 `multiplayer_players`。
+现有数据库应用[游戏下线迁移](supabase/migrations/20261204000000_retire_extra_games.sql)后，只有 `tetris`（俄罗斯方块）和 `2048` 可以公开查分、提交成绩和登记完赛。双人 2048 的历史对局仍可在 `matches/` 查看。
 
-俄罗斯方块使用 `tetris` 作为 `game_slug`。新增游戏时，为排行榜请求使用新的 slug，并复用 `submit_score` RPC。已有数据库应用[校园游戏下线迁移](supabase/migrations/20261202000000_retire_campus_games.sql)，即可停止两款校园游戏的公开查分、成绩提交与完赛登记。历史成绩和累计完成局数保留。
-
-反应速度测试在浏览器本机保留最近成绩；只有完成一组五次平均才会进入其排行榜。首页总积分榜统计俄罗斯方块、2048 和打砖块的普通难度，以及贪吃蛇高速成绩：每项当前第一名为 100 分，其余玩家按自己的分数与第一名分数的比例换算并累计；反应速度不参与总积分。已登录玩家每完成一局游戏，主页的累计完成局数会加一。
+总积分榜使用这两款游戏的普通难度成绩。每项第一名计 100 分，其余按与第一名的成绩比例换算。首页累计完成局数包含下线前的历史局数。
 
 ## 版本规则
 

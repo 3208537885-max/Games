@@ -81,7 +81,7 @@ create policy "排行榜允许公开读取"
 on public.game_scores
 for select
 to anon, authenticated
-using (game_slug not in ('dream-campus', 'unwritten-years'));
+using (game_slug in ('tetris', '2048'));
 
 drop function if exists public.submit_score(text, integer);
 drop function if exists public.submit_score(text, text, integer);
@@ -98,7 +98,6 @@ as $$
 declare
   v_user_id uuid := auth.uid();
   v_result public.game_scores;
-  v_is_reaction boolean := p_game_slug in ('reaction', 'reaction-average');
 begin
   if v_user_id is null then
     raise exception 'not authenticated';
@@ -107,7 +106,7 @@ begin
   if p_game_slug is null or p_game_slug !~ '^[a-z0-9-]{1,40}$' then
     raise exception 'invalid game slug';
   end if;
-  if p_game_slug in ('dream-campus', 'unwritten-years') then
+  if p_game_slug not in ('tetris', '2048') then
     raise exception 'game retired';
   end if;
 
@@ -123,13 +122,9 @@ begin
   values (v_user_id, p_game_slug, p_difficulty, p_score)
   on conflict (user_id, game_slug, difficulty)
   do update set
-    high_score = case
-      when v_is_reaction then least(game_scores.high_score, excluded.high_score)
-      else greatest(game_scores.high_score, excluded.high_score)
-    end,
+    high_score = greatest(game_scores.high_score, excluded.high_score),
     updated_at = case
-      when v_is_reaction and excluded.high_score < game_scores.high_score then now()
-      when not v_is_reaction and excluded.high_score > game_scores.high_score then now()
+      when excluded.high_score > game_scores.high_score then now()
       else game_scores.updated_at
     end
   returning * into v_result;
@@ -160,10 +155,8 @@ as $$
     select user_id, game_slug, high_score
     from public.game_scores
     where high_score > 0
-      and (
-        (game_slug = 'snake' and difficulty = 'high')
-        or (game_slug in ('tetris', '2048', 'breakout') and difficulty = 'normal')
-      )
+      and game_slug in ('tetris', '2048')
+      and difficulty = 'normal'
   ),
   game_leaders as (
     select
@@ -226,7 +219,7 @@ begin
   if p_game_slug is null or p_game_slug !~ '^[a-z0-9-]{1,40}$' then
     raise exception 'invalid game slug';
   end if;
-  if p_game_slug in ('dream-campus', 'unwritten-years') then
+  if p_game_slug not in ('tetris', '2048') then
     raise exception 'game retired';
   end if;
   if auth.uid() is null then
@@ -248,7 +241,7 @@ as $$
   select count(*) from public.game_completions;
 $$;
 
-revoke execute on function public.record_game_completion(text) from public;
+revoke execute on function public.record_game_completion(text) from public, anon;
 grant execute on function public.record_game_completion(text) to authenticated;
 revoke execute on function public.get_total_play_count() from public;
 grant execute on function public.get_total_play_count() to anon, authenticated;
@@ -283,9 +276,7 @@ alter table public.multiplayer_players add column if not exists state_version bi
 alter table public.multiplayer_rooms enable row level security;
 alter table public.multiplayer_players enable row level security;
 drop policy if exists "联机房间允许读取" on public.multiplayer_rooms;
-create policy "联机房间允许读取" on public.multiplayer_rooms for select to anon, authenticated using (true);
 drop policy if exists "联机玩家允许读取" on public.multiplayer_players;
-create policy "联机玩家允许读取" on public.multiplayer_players for select to anon, authenticated using (true);
 
 create or replace function public.create_multiplayer_room()
 returns public.multiplayer_rooms
@@ -383,16 +374,11 @@ do $$ begin
   if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'multiplayer_players') then alter publication supabase_realtime add table public.multiplayer_players; end if;
 end $$;
 
-revoke execute on function public.create_multiplayer_room() from public;
-grant execute on function public.create_multiplayer_room() to authenticated;
-revoke execute on function public.join_multiplayer_room(uuid, uuid, text) from public;
-grant execute on function public.join_multiplayer_room(uuid, uuid, text) to anon, authenticated;
-revoke execute on function public.start_multiplayer_room(uuid) from public;
-grant execute on function public.start_multiplayer_room(uuid) to authenticated;
-revoke execute on function public.report_multiplayer_score(uuid, uuid, integer, jsonb, jsonb, boolean) from public;
-grant execute on function public.report_multiplayer_score(uuid, uuid, integer, jsonb, jsonb, boolean) to anon, authenticated;
-revoke execute on function public.report_multiplayer_score(uuid, uuid, integer, jsonb, jsonb, boolean, bigint) from public;
-grant execute on function public.report_multiplayer_score(uuid, uuid, integer, jsonb, jsonb, boolean, bigint) to anon, authenticated;
+revoke execute on function public.create_multiplayer_room() from public, anon, authenticated;
+revoke execute on function public.join_multiplayer_room(uuid, uuid, text) from public, anon, authenticated;
+revoke execute on function public.start_multiplayer_room(uuid) from public, anon, authenticated;
+revoke execute on function public.report_multiplayer_score(uuid, uuid, integer, jsonb, jsonb, boolean) from public, anon, authenticated;
+revoke execute on function public.report_multiplayer_score(uuid, uuid, integer, jsonb, jsonb, boolean, bigint) from public, anon, authenticated;
 
 create table if not exists public.multiplayer_match_results (
   room_id uuid not null references public.multiplayer_rooms(id) on delete cascade,
@@ -448,9 +434,9 @@ begin
 end;
 $$;
 
-revoke execute on function public.finish_multiplayer_room(uuid, uuid) from public;
-grant execute on function public.finish_multiplayer_room(uuid, uuid) to anon, authenticated;
+revoke execute on function public.finish_multiplayer_room(uuid, uuid) from public, anon, authenticated;
 
-grant select on public.multiplayer_rooms, public.multiplayer_players, public.multiplayer_match_results to anon, authenticated;
+revoke select on public.multiplayer_rooms, public.multiplayer_players from anon, authenticated;
+grant select on public.multiplayer_match_results to anon, authenticated;
 grant select on public.player_profiles to anon, authenticated;
 grant select on public.game_scores to anon, authenticated;

@@ -13,3 +13,7 @@ exclude:
   - unwritten-years-shu-v3.0.0.zip
   - supabase-setup.sql
   - supabase
+  - games/absurd-pitch/deck.js
+  - games/absurd-pitch/game.js
+  - games/absurd-pitch/style.css
+  - assets/reaction-cover.png

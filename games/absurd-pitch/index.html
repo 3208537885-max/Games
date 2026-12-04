@@ -2,87 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#efe9dc">
-  <title>离谱提案 · 小游戏大合集</title>
-  <link rel="stylesheet" href="style.css?v=0.2.8">
-  <script defer src="deck.js?v=0.2.8"></script>
-  <script defer src="game.js?v=0.2.8"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>离谱提案已下线 · 小游戏大合集</title>
+  <link rel="stylesheet" href="../../assets/game-retired.css">
 </head>
 <body>
-  <header class="topbar shell">
-    <a href="../../">← 游戏厅</a>
-    <button id="exitButton" class="plain" type="button" hidden>结束本局</button>
-  </header>
-
-  <main class="shell">
-    <section id="setup" class="setup" aria-labelledby="title">
-      <div class="opening">
-        <p class="edition">派对卡牌试玩</p>
-        <h1 id="title" tabindex="-1">离谱提案</h1>
-        <p class="tagline">把最离谱的答案，填进最正经的句子。</p>
-        <div class="samples" aria-hidden="true">
-          <div class="sample prompt-sample"><span>题卡</span>年终奖是<br><span class="sample-blank">______</span>。</div>
-          <div class="sample answer-sample"><span>答卡</span>一张可以转让的白眼</div>
-        </div>
-      </div>
-      <div class="setup-panel">
-        <h2>选个玩法</h2>
-        <button id="soloButton" class="mode" type="button">
-          <strong>单人试玩 <span aria-hidden="true">↗</span></strong>
-          <small>出一张答卡，和两张随机答卡比比谁更离谱。共 5 题。</small>
-        </button>
-        <div class="group">
-          <label for="seats">同桌传手机</label>
-          <p id="groupHelp">轮流当评委，其余人秘密出牌。每人当一次评委。</p>
-          <div class="group-controls">
-            <select id="seats" aria-label="同桌人数" aria-describedby="groupHelp">
-              <option value="3">3 人</option>
-              <option value="4" selected>4 人</option>
-              <option value="5">5 人</option>
-              <option value="6">6 人</option>
-            </select>
-            <button id="groupButton" class="primary" type="button">开桌</button>
-          </div>
-        </div>
-        <p class="setup-note">每轮可以选手牌，也可以自己写一句。</p>
-      </div>
-    </section>
-
-    <section id="table" class="table" aria-label="对局" hidden>
-      <div class="round-bar">
-        <p id="roundText"></p>
-        <ol id="scores" aria-label="玩家得分"></ol>
-      </div>
-      <article class="prompt" aria-label="本轮题卡">
-        <span id="category" class="stamp"></span>
-        <p id="promptText"></p>
-      </article>
-      <section class="stage" aria-labelledby="stageTitle">
-        <h2 id="stageTitle" tabindex="-1"></h2>
-        <p id="instruction"></p>
-        <ol id="highlights" class="highlights" aria-label="本局金句" hidden></ol>
-        <form id="responseForm">
-          <div id="cards" class="answers" role="group" aria-labelledby="stageTitle"></div>
-          <details id="writePanel" hidden>
-            <summary>自己写答卡</summary>
-            <label for="customAnswer">填入空白处的内容</label>
-            <input id="customAnswer" type="text" maxlength="40" autocomplete="off" placeholder="最多 40 字" enterkeyhint="done">
-          </details>
-          <button id="mainAction" class="primary action" type="submit"></button>
-        </form>
-      </section>
-    </section>
-    <noscript>请开启 JavaScript 来游玩。</noscript>
+  <main>
+    <h1>《离谱提案》已下线</h1>
+    <a href="../../">返回游戏厅</a>
   </main>
-
-  <dialog id="exitDialog" aria-labelledby="exitTitle">
-    <h2 id="exitTitle">结束本局？</h2>
-    <p>当前回合和得分会清空。</p>
-    <form method="dialog" class="dialog-actions">
-      <button type="submit" value="continue" autofocus>继续玩</button>
-      <button type="submit" value="exit" class="primary">结束本局</button>
-    </form>
-  </dialog>
 </body>
 </html>
